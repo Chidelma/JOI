@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master, staging, release/*]
+  pull_request:
+    branches: [main, master, staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [front-end, newsfeed, quotes]
+    defaults:
+      run:
+        working-directory: ${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements.txt pytest
+      - run: pytest tests
+
+  docker-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [front-end, newsfeed, quotes]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build "${{ matrix.service }}"
