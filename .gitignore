@@ -30,4 +30,9 @@ common-utils/
 docker/
 
 infra/interviewee/terraform.tfstate
-infra/interviewee/terraform.tfstate.backup
+infra/interviewee/terraform.tfstate.backupAGENTS.md
+CLAUDE.md
+.github/copilot-instructions.md
+.claude
+.codex
+.vscode
