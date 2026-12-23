@@ -42,7 +42,7 @@ eval $(aws ecr get-login --region $AWS_DEFAULT_REGION --no-include-email)
 
 docker pull $DOCKER_IMAGE
 
-NEWSFEED_SECRET_TOKEN="T1&eWbYXNWG1w1^YGKDPxAWJ@^et^&kX"
+: "${NEWSFEED_SERVICE_TOKEN:?set NEWSFEED_SERVICE_TOKEN}"
 
 docker run -d \
   --restart always \
@@ -50,6 +50,6 @@ docker run -d \
   -e QUOTE_SERVICE_URL=${QUOTE_SERVICE_URL} \
   -e NEWSFEED_SERVICE_URL=${NEWSFEED_SERVICE_URL} \
   -e STATIC_URL=${STATIC_URL} \
-  -e NEWSFEED_SERVICE_TOKEN=${NEWSFEED_SECRET_TOKEN} \
+  -e NEWSFEED_SERVICE_TOKEN="${NEWSFEED_SERVICE_TOKEN}" \
   -p 8080:8080 \
   $DOCKER_IMAGE

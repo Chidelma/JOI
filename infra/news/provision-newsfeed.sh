@@ -5,6 +5,7 @@ if [ -z "$1" ]; then
 fi
 
 DOCKER_IMAGE=$1
+: "${NEWSFEED_SERVICE_TOKEN:?set NEWSFEED_SERVICE_TOKEN}"
 
 echo "Provisioning docker image $DOCKER_IMAGE"
 
@@ -19,5 +20,6 @@ docker pull $DOCKER_IMAGE
 docker run -d \
   --name newsfeed \
   --restart always \
+  -e NEWSFEED_SERVICE_TOKEN="${NEWSFEED_SERVICE_TOKEN}" \
   -p 8081:8081 \
   $DOCKER_IMAGE

@@ -12,14 +12,14 @@ All the apps take environment variables to configure them and expose the URL `/p
 
 ### Front-end app
 
-    cd front-end && NEWSFEED_SERVICE_TOKEN="T1&eWbYXNWG1w1^YGKDPxAWJ@^et^&kX" python -m flask run --port 8080
+    cd front-end && NEWSFEED_SERVICE_TOKEN="<your-token>" python -m flask run --port 8080
 
 *Environment variables*:
 
 * `STATIC_URL`: The URL on which to find the static assets (defaults to using local assets)
 * `QUOTE_SERVICE_URL`: The URL on which to find the quote service (defaults to `http://localhost:8082`)
 * `NEWSFEED_SERVICE_URL`: The URL on which to find the newsfeed service (defaults to `http://localhost:8081`)
-* `NEWSFEED_SERVICE_TOKEN`: The authentication token that allows the app to talk to the newsfeed service. This should be treated as an application secret. The value should be: `T1&eWbYXNWG1w1^YGKDPxAWJ@^et^&kX`
+* `NEWSFEED_SERVICE_TOKEN`: The authentication token that allows the app to talk to the newsfeed service. This should be treated as an application secret. Choose your own value and give the same value to the newsfeed service.
 
 ### Quote service
 
@@ -27,4 +27,6 @@ All the apps take environment variables to configure them and expose the URL `/p
 
 ### Newsfeed service
 
-    cd newsfeed && python -m flask run --port 8081
+    cd newsfeed && NEWSFEED_SERVICE_TOKEN="<your-token>" python -m flask run --port 8081
+
+The newsfeed service does not start without `NEWSFEED_SERVICE_TOKEN`.

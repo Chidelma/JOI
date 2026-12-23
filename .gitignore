@@ -30,4 +30,4 @@ common-utils/
 docker/
 
 infra/interviewee/terraform.tfstate
-infra/interviewee/terraform.tfstate.backup
+infra/interviewee/terraform.tfstate.backup.venv/

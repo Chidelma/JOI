@@ -76,16 +76,6 @@ resource "aws_security_group_rule" "front_end_all_out" {
   security_group_id = "${aws_security_group.front_end_sg.id}"
 }
 
-#All all inbound connections
-resource "aws_security_group_rule" "front_end_all_out" {
-  type        = "egress"
-  to_port           = 0
-  from_port         = 0
-  protocol          = "-1"
-  cidr_blocks = [ "0.0.0.0/0" ]
-  security_group_id = "${aws_security_group.front_end_sg.id}"
-}
-
 resource "aws_instance" "front_end" {
   ami           = "${data.aws_ami.amazon_linux_2.id}"
   instance_type = "${var.instance_type}"
@@ -328,7 +318,7 @@ resource "null_resource" "newsfeed_provision" {
   provisioner "remote-exec" {
     inline = [
       "chmod +x /home/ec2-user/provision.sh",
-      "/home/ec2-user/provision.sh ${local.ecr_url}newsfeed:latest"
+      "NEWSFEED_SERVICE_TOKEN='${var.newsfeed_service_token}' /home/ec2-user/provision.sh ${local.ecr_url}newsfeed:latest"
     ]
   }
 }
@@ -348,7 +338,7 @@ resource "null_resource" "front_end_provision" {
     inline = [
       "chmod +x /home/ec2-user/provision.sh",
 <<EOF
-      /home/ec2-user/provision.sh \
+      NEWSFEED_SERVICE_TOKEN='${var.newsfeed_service_token}' /home/ec2-user/provision.sh \
       --region ${var.region} \
       --docker-image ${local.ecr_url}front_end:latest \
       --quote-service-url http://${aws_instance.quotes.private_ip}:8082 \

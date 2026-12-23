@@ -38,8 +38,6 @@ You need all the tools below installed locally:
 
 This is a multi arch build tool to support x86 builds on ARM based laptops
 
-Automated installation with tools in the repo: `./recops.sh install_buildx`
-
 More details here: https://github.com/abiosoft/colima/discussions/273
 
 # Infrastructure setup
@@ -58,6 +56,10 @@ These steps will provision:
 Look for the aws_session file in the code base and run:
 ```sh
 source aws_session
+```
+Set the token that the front-end sends to the newsfeed service:
+```sh
+export TF_VAR_newsfeed_service_token=<your-token>
 ```
 Now run:
 ```sh

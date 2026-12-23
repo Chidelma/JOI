@@ -7,4 +7,7 @@ variable "docker_image_tag" {
 variable "prefix" {
   type = string
 }
-
+variable "newsfeed_service_token" {
+  type      = string
+  sensitive = true
+}

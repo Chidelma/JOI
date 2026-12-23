@@ -1,7 +1,8 @@
 from api import create_app
 from api.newsfeed import Newsfeed
+from os import environ
 
-valid_tokens = ["T1&eWbYXNWG1w1^YGKDPxAWJ@^et^&kX"]
+valid_tokens = [environ["NEWSFEED_SERVICE_TOKEN"]]
 feed_urls = [
     "https://www.martinfowler.com/feed.atom",
     "https://www.reddit.com/r/sysadmin/.rss",
