@@ -59,7 +59,7 @@ source aws_session
 ```
 Set the token that the front-end sends to the newsfeed service:
 ```sh
-export TF_VAR_newsfeed_service_token=<your-token>
+export TF_VAR_newsfeed_service_token="<your-token>"
 ```
 Now run:
 ```sh

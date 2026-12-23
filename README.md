@@ -1,4 +1,8 @@
-# DevOps Assessment
+# JOI: DevOps Assessment
+
+An exercise in DevOps: three small Python (Flask) services, their Docker images and the Terraform code that runs them on AWS.
+
+**State:** a sample project, not a running product. The unit and integration tests of the three services pass locally. The Docker and Terraform steps were not run for the latest changes, and `make` targets that start with `news`, `base`, `backend-support`, `push` or `deploy` change a real AWS account.
 
 This project contains three services:
 
@@ -7,6 +11,38 @@ This project contains three services:
 * `front-end` which calls the two previous services and displays the results.
 
 The services are provided as docker images. This README documents the steps to build the images and provision the infrastructure for the services.
+
+# Run it locally
+
+You need Python 3. Use one terminal for each service, and one virtual environment per service.
+
+```sh
+cd quotes && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python -m flask run --port 8082
+```
+
+```sh
+cd newsfeed && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && NEWSFEED_SERVICE_TOKEN="<your-token>" .venv/bin/python -m flask run --port 8081
+```
+
+```sh
+cd front-end && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && NEWSFEED_SERVICE_TOKEN="<your-token>" .venv/bin/python -m flask run --port 8080
+```
+
+Then open http://localhost:8080. The newsfeed service reads public RSS feeds, so it needs a network.
+
+# Test it
+
+Run in each service folder, after the install step above:
+
+```sh
+.venv/bin/python -m pytest tests
+```
+
+`make test` runs the same tests inside Dojo.
+
+# Contributing and licence
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). The licence is [Creative Commons BY-NC-SA 3.0](LICENSE): no commercial use, and changed versions keep the same licence.
 
 # Development and operations tools setup
 
@@ -85,6 +121,7 @@ The interviewer will send you an email with AWS credentials, which you should ex
 export CODE_PREFIX=****
 export AWS_SECRET_ACCESS_KEY=****
 export AWS_ACCESS_KEY_ID=****
+export TF_VAR_newsfeed_service_token="<your-token>"
 ```
 
 Now run:
